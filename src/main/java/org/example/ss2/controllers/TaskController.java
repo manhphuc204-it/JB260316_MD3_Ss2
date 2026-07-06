@@ -34,7 +34,7 @@ public class TaskController {
         return ResponseEntity.ok(tasks);
     }
     @PostMapping
-    public ResponseEntity createTask(@RequestBody Task newTask){
+    public ResponseEntity<?> createTask(@RequestBody Task newTask){
         boolean result = taskService.saveTask(newTask);
 
         if (result){
