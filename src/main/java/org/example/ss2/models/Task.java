@@ -5,17 +5,17 @@ public class Task {
     private String title;
     private String description;
     private String priority;
-    private String assignedTo;
+    private Long assignedTo;
 
     public Task() {
     }
 
-    public Task(Long id, String priority, String assignedTo, String description, String title) {
+    public Task(Long id, String title, String description, String priority, Long assignedTo) {
         this.id = id;
+        this.title = title;
+        this.description = description;
         this.priority = priority;
         this.assignedTo = assignedTo;
-        this.description = description;
-        this.title = title;
     }
 
     public Long getId() {
@@ -50,11 +50,11 @@ public class Task {
         this.priority = priority;
     }
 
-    public String getAssignedTo() {
+    public Long getAssignedTo() {
         return assignedTo;
     }
 
-    public void setAssignedTo(String assignedTo) {
+    public void setAssignedTo(Long assignedTo) {
         this.assignedTo = assignedTo;
     }
 }

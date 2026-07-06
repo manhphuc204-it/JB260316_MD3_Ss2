@@ -3,11 +3,9 @@ package org.example.ss2.controllers;
 import org.example.ss2.models.Task;
 import org.example.ss2.services.TaskService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -34,6 +32,15 @@ public class TaskController {
         }
 
         return ResponseEntity.ok(tasks);
+    }
+    @PostMapping
+    public ResponseEntity createTask(@RequestBody Task newTask){
+        boolean result = taskService.saveTask(newTask);
+
+        if (result){
+            return ResponseEntity.status(HttpStatus.OK).body(newTask);
+        }
+        return ResponseEntity.badRequest().body("Khong ton tai nguoi dung duoc gan");
     }
 
 }
