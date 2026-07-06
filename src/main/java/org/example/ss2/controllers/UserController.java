@@ -3,8 +3,11 @@ package org.example.ss2.controllers;
 import org.example.ss2.models.User;
 import org.example.ss2.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -19,7 +22,17 @@ public class UserController {
         this.userService = userService;
     }
     @GetMapping
-    public List<User> getAllUsers(){
-        return userService.findAllUsers();
+    public ResponseEntity<List<User>> getAllUsers(
+            @RequestParam(required = false) String search
+    ){
+        List<User> users = userService.findAllUsers();
+        if (search != null && search.isBlank()){
+            users = users.stream()
+                    .filter(user -> user.getUsername()
+                        .toLowerCase()
+                        .contains(search.toLowerCase()))
+                    .toList();
+        }
+      return new ResponseEntity<>(users, HttpStatus.OK);
     }
 }
